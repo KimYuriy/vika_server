@@ -6,7 +6,7 @@ RUN dart pub get
 RUN dart pub global activate dart_frog_cli
 ENV PATH="/root/.pub-cache/bin:${PATH}"
 RUN dart_frog build
-RUN dart compile exe build/bin/server.dart -o /out/vika_server
+RUN mkdir -p /out && dart compile exe build/bin/server.dart -o /out/vika_server
 
 FROM debian:bookworm-slim
 RUN apt-get update \
