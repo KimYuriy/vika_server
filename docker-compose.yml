@@ -1,0 +1,11 @@
+services:
+  vika:
+    build: .
+    ports:
+      - "9090:8080"
+    volumes:
+      - vika-data:/var/lib/vika
+    restart: unless-stopped
+
+volumes:
+  vika-data:
